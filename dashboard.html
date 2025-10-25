@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSnap | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-100 via-white to-green-50 text-gray-800 px-4 md:px-8">
+    <!-- Corner Toggle Bar -->
+    <div class="fixed top-6 right-6 z-50">
+        <div class="relative group">
+            <button class="bg-green-600 text-white px-4 py-2 rounded-full shadow hover:bg-green-700">
+                ☰ Menu
+            </button>
+            <div class="absolute right-0 mt-2 hidden group-hover:block bg-white border rounded-lg shadow-lg w-48">
+                <ul class="divide-y divide-gray-200">
+                    <li><button onclick="showSection('profile')" class="w-full text-left px-4 py-2 hover:bg-gray-100">👤
+                            Profile</button></li>
+                    <li><button onclick="showSection('settings')"
+                            class="w-full text-left px-4 py-2 hover:bg-gray-100">⚙️ Settings</button></li>
+                    <li><button onclick="showSection('help')" class="w-full text-left px-4 py-2 hover:bg-gray-100">❓
+                            Help</button></li>
+                    <li><button onclick="showSection('landing')"
+                            class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">🚪 Logout</button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id=\"dashboard\" class=\"min-h-screen px-6 py-6\">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl font-bold text-green-700 text-center mt-12 mb-4 drop-shadow-sm">🌱 Welcome to <span
+                    class="text-green-800">EcoSnap</span></h1>
+            <p class="text-center text-gray-600 text-lg mb-12">Capture Issues. Create Impact. Empower Your Community.
+            </p>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Report an Issue -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-green-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-green-700">📸 Report an Issue</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Snap and report civic/environmental issues easily.</p>
+                    <button onclick="window.location.href='./report_issue.html'"
+                        class="w-full py-2 px-4 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700">Report
+                        Now</button>
+                </div>
+
+                <!-- Track Status -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-yellow-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-yellow-600">📈 Track Status</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">See live updates on your reports.</p>
+                    <button onclick="window.location.href='./track_status.html'"
+                        class="w-full py-2 px-4 bg-yellow-500 text-white font-semibold rounded-lg hover:bg-yellow-600">Track</button>
+                </div>
+
+                <!-- Community Wall -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-blue-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-blue-600">🧱 Community Wall</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Upvote & explore reports from others near you.</p>
+                    <button onclick="window.location.href='./community_wall.html'"
+                        class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Explore</button>
+                </div>
+
+                <!-- Nearby Reports -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-indigo-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-indigo-600">🗺️ Nearby Reports</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Find reported issues close to your current location.</p>
+                    <button onclick="window.location.href='./nearby_reports.html'"
+                        class="w-full py-2 px-4 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">View
+                        Map</button>
+                </div>
+
+                <!-- Impact Score -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-pink-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-pink-600">🏆 Impact Score</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Track how many problems you've helped fix.</p>
+                    <button
+                        class="w-full py-2 px-4 bg-pink-600 text-white font-semibold rounded-lg hover:bg-pink-700">View
+                        Score</button>
+                </div>
+
+                <!-- Green Tips -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl p-6 border border-emerald-100 hover:scale-105 transform transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-emerald-600">🌿 Green Tips</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Get daily tips to lead a more eco-friendly life.</p>
+                    <button onclick="window.location.href='./green_tips.html'"
+                        class="w-full py-2 px-4 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700">Show
+                        Tip</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+    </script>
+    <!-- Footer -->
+    <footer class="mt-16 bg-green-100 border-t border-green-200 text-sm py-16 text-gray-700 px-4 md:px-12 text-center">
+        <div>
+            <p class="mb-1">🌍 EcoSnap &copy; 2025 — Empowering Communities, One Snap at a Time.</p>
+            <p class="mb-2">Made with 💚 by Team EcoSnap</p>
+        </div>
+        <div class="space-x-4 text-green-700">
+            <a href="#" class="hover:underline">Privacy Policy</a>
+            <a href="#" class="hover:underline">Terms & Conditions</a>
+            <a href="#" class="hover:underline">Contact Us</a>
+            <a href="#" class="hover:underline">About Us</a>
+        </div>
+    </footer>
+</body>
+
+</html>

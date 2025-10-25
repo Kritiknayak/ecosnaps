@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSnap | Community Wall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-green-50 text-gray-800 px-4 md:px-12 py-8">
+    <section id="community_wall">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl font-bold text-green-700 text-center mt-8 mb-4">🧱 Community Wall</h1>
+            <p class="text-center text-gray-600 mb-8">Explore active NGOs & community groups working on real civic and
+                environmental problems near you.</p>
+
+            <!-- Filters -->
+            <div class="flex flex-col sm:flex-row justify-between gap-4 mb-6">
+                <input type="text" id="ngoSearch" oninput="filterNGOs()" placeholder="Search NGOs..."
+                    class="w-full sm:w-1/3 px-4 py-2 border rounded-lg" />
+                <select id="causeFilter" onchange="filterNGOs()" class="w-full sm:w-1/3 px-4 py-2 border rounded-lg">
+                    <option value="all">All Causes</option>
+                    <option value="Garbage">Garbage</option>
+                    <option value="Road">Road</option>
+                    <option value="Water">Water</option>
+                    <option value="Environment">Environment</option>
+                </select>
+                <select id="cityFilter" onchange="filterNGOs()" class="w-full sm:w-1/3 px-4 py-2 border rounded-lg">
+                    <option value="all">All Locations</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Bangalore">Bangalore</option>
+                </select>
+            </div>
+
+            <!-- NGO Cards -->
+            <div id="ngoContainer" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+    </section>
+
+    <script>
+        const ngos = [
+            {
+                name: "CleanCity Foundation",
+                location: "Mumbai",
+                cause: "Garbage",
+                contact: "+91-9876543210",
+                website: "https://cleancity.org",
+                icon: "♻️",
+                verified: true
+            },
+            {
+                name: "RoadFixers",
+                location: "Delhi",
+                cause: "Road",
+                contact: "+91-9123456780",
+                website: "https://roadfixers.in",
+                icon: "🛣️",
+                verified: true
+            },
+            {
+                name: "WaterGuard",
+                location: "Bangalore",
+                cause: "Water",
+                contact: "+91-9823000000",
+                website: "https://waterguard.org",
+                icon: "💧",
+                verified: false
+            },
+            {
+                name: "GreenPlanet",
+                location: "Mumbai",
+                cause: "Environment",
+                contact: "+91-9012345678",
+                website: "https://greenplanet.in",
+                icon: "🌿",
+                verified: true
+            },
+            {
+                name: "EcoWarriors India",
+                location: "Delhi",
+                cause: "Environment",
+                contact: "+91-9988776655",
+                website: "https://ecowarriors.in",
+                icon: "🌎",
+                verified: true
+            },
+            {
+                name: "JalRakshak Trust",
+                location: "Mumbai",
+                cause: "Water",
+                contact: "+91-9811223344",
+                website: "https://jalrakshak.org",
+                icon: "🚰",
+                verified: false
+            }
+        ];
+
+        function renderNGOs(data) {
+            const container = document.getElementById("ngoContainer");
+            container.innerHTML = "";
+
+            data.forEach(ngo => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-xl shadow border border-green-100";
+                card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xl font-semibold text-green-700">${ngo.icon} ${ngo.name}</h2>
+            ${ngo.verified ? '<span class="text-sm text-green-500 font-medium">✅ Verified</span>' : ''}
+          </div>
+          <p class="text-sm text-gray-600">📍 ${ngo.location}</p>
+          <p class="text-sm text-gray-600">🌱 Cause: ${ngo.cause}</p>
+          <p class="text-sm text-gray-600">📞 ${ngo.contact}</p>
+          <a href="${ngo.website}" target="_blank" class="inline-block mt-3 text-green-600 font-medium hover:underline">Visit Website</a>
+          <div class="mt-4 flex space-x-2">
+            <button class="px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700">Volunteer</button>
+            <button class="px-4 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">Support</button>
+          </div>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterNGOs() {
+            const search = document.getElementById("ngoSearch").value.toLowerCase();
+            const cause = document.getElementById("causeFilter").value;
+            const city = document.getElementById("cityFilter").value;
+            const filtered = ngos.filter(n =>
+                (n.name.toLowerCase().includes(search)) &&
+                (cause === "all" || n.cause === cause) &&
+                (city === "all" || n.location === city)
+            );
+            renderNGOs(filtered);
+        }
+
+        window.onload = () => {
+            renderNGOs(ngos); // Show all NGOs by default on page load
+        }
+    </script>
+</body>
+
+</html>

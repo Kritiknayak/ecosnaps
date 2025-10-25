@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSnap | Nearby Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+
+<body class="bg-green-50 text-gray-800 px-4 md:px-12 py-8">
+    <section>
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-4xl font-bold text-green-700 text-center mt-8 mb-4">📍 Nearby Reports</h1>
+            <p class="text-center text-gray-600 mb-8">View and explore reported issues around any city and state.</p>
+
+            <!-- City/State Search -->
+            <div class="flex flex-wrap justify-center gap-4 mb-6">
+                <input id="stateInput" type="text" placeholder="Enter State"
+                    class="px-4 py-2 border border-green-300 rounded-lg">
+                <input id="cityInput" type="text" placeholder="Enter City"
+                    class="px-4 py-2 border border-green-300 rounded-lg">
+                <button onclick="searchByLocation()"
+                    class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Search</button>
+            </div>
+
+            <!-- Map -->
+            <div id="map" class="mb-10"></div>
+
+            <!-- Reports List -->
+            <div id="reportList" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        const reports = [
+            { id: 1, title: "Garbage Overflow", lat: 19.0760, lng: 72.8777, status: "Pending", city: "Mumbai", state: "Maharashtra", emoji: "🗑️" },
+            { id: 2, title: "Broken Street Light", lat: 18.5204, lng: 73.8567, status: "In Progress", city: "Pune", state: "Maharashtra", emoji: "💡" },
+            { id: 3, title: "Water Leakage", lat: 21.1458, lng: 79.0882, status: "Resolved", city: "Nagpur", state: "Maharashtra", emoji: "💧" },
+            { id: 4, title: "Open Manhole", lat: 23.0225, lng: 72.5714, status: "Pending", city: "Ahmedabad", state: "Gujarat", emoji: "🕳️" },
+            { id: 5, title: "Illegal Dumping", lat: 22.3072, lng: 73.1812, status: "Resolved", city: "Vadodara", state: "Gujarat", emoji: "🚯" },
+            { id: 6, title: "Sewage Blockage", lat: 19.9975, lng: 73.7898, status: "Pending", city: "Nashik", state: "Maharashtra", emoji: "🚽" },
+            { id: 7, title: "Street Dog Menace", lat: 21.1702, lng: 72.8311, status: "In Progress", city: "Surat", state: "Gujarat", emoji: "🐕" },
+            { id: 8, title: "Fly-tipping", lat: 19.2183, lng: 72.9781, status: "Resolved", city: "Thane", state: "Maharashtra", emoji: "🗑️" },
+            { id: 9, title: "Noise Pollution", lat: 20.5937, lng: 78.9629, status: "In Progress", city: "Nagpur", state: "Maharashtra", emoji: "🔊" },
+            { id: 10, title: "Construction Waste", lat: 23.1680, lng: 72.6526, status: "Pending", city: "Gandhinagar", state: "Gujarat", emoji: "🏗️" }
+        ];
+
+        const map = L.map('map').setView([21.1255, 81.9141], 5);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        function searchByLocation() {
+            const city = document.getElementById("cityInput").value.trim().toLowerCase();
+            const state = document.getElementById("stateInput").value.trim().toLowerCase();
+
+            const filtered = reports.filter(r =>
+                r.city.toLowerCase().includes(city) &&
+                r.state.toLowerCase().includes(state)
+            );
+
+            displayReports(filtered);
+        }
+
+        function displayReports(list) {
+            document.getElementById("reportList").innerHTML = "";
+
+            map.eachLayer(layer => {
+                if (layer instanceof L.Marker || layer instanceof L.Circle) map.removeLayer(layer);
+            });
+
+            list.forEach(r => {
+                const marker = L.marker([r.lat, r.lng], { icon: L.icon({ iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png', iconSize: [32, 32] }) })
+                    .addTo(map)
+                    .bindPopup(`<strong>${r.emoji} ${r.title}</strong><br>Status: ${r.status}`);
+
+                const div = document.createElement("div");
+                div.className = "bg-white rounded-xl shadow p-4 border-l-4 border-green-400";
+                div.innerHTML = `<div class='font-semibold text-green-700 mb-1'>${r.emoji} ${r.title}</div>
+                         <div class='text-sm text-gray-600'>Status: ${r.status}</div>
+                         <div class='text-sm text-gray-600'>City: ${r.city}, State: ${r.state}</div>`;
+                document.getElementById("reportList").appendChild(div);
+            });
+
+            if (list.length > 0) {
+                map.setView([list[0].lat, list[0].lng], 10);
+            }
+        }
+
+        // Load all reports by default
+        displayReports(reports);
+    </script>
+</body>
+
+</html>
